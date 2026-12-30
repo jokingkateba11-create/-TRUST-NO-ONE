@@ -1,0 +1,1391 @@
+
+/* ==========================================================
+   TRUST NO ONE — DESIGN CINÉMATIQUE PREMIUM
+   Thème : Mystère • Trahison • Suspense
+========================================================== */
+
+/* =========================
+   1. POLICES ET VARIABLES
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #07080c;
+    --bg-light: #0d0f15;
+
+    --panel: #11141c;
+    --panel2: #181c26;
+    --panel3: #202531;
+
+    --red: #a7192b;
+    --red-light: #e52d45;
+    --red-bright: #ff4059;
+    --red-dark: #5c101d;
+
+    --gold: #d9ad57;
+    --gold-light: #f5d58b;
+
+    --green: #43bd87;
+    --blue: #4c91d9;
+
+    --text: #f5f5f7;
+    --muted: #9297a5;
+    --muted-light: #c1c4cc;
+
+    --line: rgba(255,255,255,.09);
+    --line-red: rgba(229,45,69,.35);
+
+    --shadow: 0 20px 60px rgba(0,0,0,.45);
+    --glow: 0 0 25px rgba(229,45,69,.18);
+
+    --radius: 16px;
+    --transition: .25s ease;
+}
+
+
+/* =========================
+   2. RESET GÉNÉRAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% -20%,
+            rgba(105,22,38,.28),
+            transparent 48%
+        ),
+        radial-gradient(
+            circle at 90% 70%,
+            rgba(80,15,28,.09),
+            transparent 30%
+        ),
+        var(--bg);
+
+    color: var(--text);
+
+    font-family: 'DM Sans', Arial, sans-serif;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   3. TEXTURE ET AMBIANCE
+========================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: -1;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,.012) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.012) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    opacity: .25;
+}
+
+.noise {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 20;
+
+    opacity: .035;
+
+    background-image: url(
+        "data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"
+    );
+}
+
+
+/* =========================
+   4. BARRE SUPÉRIEURE
+========================= */
+
+header {
+    width: 100%;
+    height: 78px;
+
+    padding: 0 6%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 10;
+
+    background: rgba(7,8,12,.88);
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+}
+
+.brand b {
+    color: var(--red-bright);
+}
+
+.sigil {
+    color: var(--red-bright);
+
+    font-size: 25px;
+
+    text-shadow:
+        0 0 12px rgba(255,64,89,.8),
+        0 0 25px rgba(255,64,89,.3);
+}
+
+
+/* =========================
+   5. CONTENU PRINCIPAL
+========================= */
+
+.shell {
+    width: min(1050px, 91%);
+    min-height: 68vh;
+
+    margin: 45px auto 65px;
+
+    animation: pageEnter .5s ease;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   6. PIED DE PAGE
+========================= */
+
+footer {
+    padding: 25px 15px;
+
+    text-align: center;
+
+    color: #686d7a;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    border-top: 1px solid rgba(255,255,255,.04);
+}
+
+footer span {
+    color: var(--red-bright);
+}
+
+
+/* =========================
+   7. PAGE D'ACCUEIL
+========================= */
+
+.hero {
+    position: relative;
+
+    text-align: center;
+
+    padding: 100px 15px 65px;
+}
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: rgba(174,25,43,.10);
+
+    filter: blur(100px);
+
+    z-index: -1;
+}
+
+.eyebrow {
+    display: inline-block;
+
+    color: var(--red-bright);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin: 25px 0 18px;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(65px, 12vw, 125px);
+
+    line-height: .88;
+
+    font-weight: 900;
+    letter-spacing: 5px;
+
+    text-shadow:
+        0 5px 35px rgba(229,45,69,.18);
+}
+
+.hero h1 span {
+    color: var(--red-bright);
+
+    text-shadow:
+        0 0 30px rgba(229,45,69,.25);
+}
+
+.hero p {
+    color: var(--muted);
+
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+
+/* =========================
+   8. BOUTONS
+========================= */
+
+button {
+    font-family: inherit;
+}
+
+.btn,
+.ghost {
+    position: relative;
+
+    border: 1px solid var(--line);
+
+    border-radius: 10px;
+
+    padding: 13px 20px;
+
+    color: var(--text);
+
+    background: var(--panel2);
+
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition),
+        background var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.btn {
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #c42138,
+        #8c1426
+    );
+
+    border-color: rgba(255,64,89,.45);
+
+    box-shadow:
+        0 8px 25px rgba(167,25,43,.18);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+
+    background: linear-gradient(
+        135deg,
+        #ed354e,
+        #a7192b
+    );
+
+    box-shadow:
+        0 12px 30px rgba(229,45,69,.25);
+}
+
+.ghost:hover {
+    background: var(--panel3);
+
+    border-color: var(--red-light);
+
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    background: linear-gradient(
+        135deg,
+        #292e3b,
+        #1b1f29
+    );
+
+    border-color: #424958;
+}
+
+.btn.secondary:hover {
+    border-color: var(--gold);
+}
+
+.btn.danger {
+    background: linear-gradient(
+        135deg,
+        #801728,
+        #4d101b
+    );
+
+    border-color: #b52b40;
+}
+
+.btn:disabled,
+.ghost:disabled {
+    opacity: .35;
+
+    cursor: not-allowed;
+
+    transform: none;
+    box-shadow: none;
+}
+
+.actions {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 13px;
+
+    flex-wrap: wrap;
+
+    margin-top: 35px;
+}
+
+
+/* =========================
+   9. PANNEAUX
+========================= */
+
+.panel {
+    position: relative;
+
+    overflow: hidden;
+
+    margin: 20px 0;
+
+    padding: clamp(20px, 4vw, 35px);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(27,31,42,.98),
+            rgba(13,15,22,.98)
+        );
+
+    border: 1px solid var(--line);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.panel::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--red-light),
+        transparent
+    );
+
+    opacity: .6;
+}
+
+.panel h2,
+.panel h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    margin-bottom: 17px;
+}
+
+.panel h2 {
+    font-size: 34px;
+}
+
+.panel h3 {
+    font-size: 25px;
+}
+
+.panel p {
+    color: var(--muted-light);
+}
+
+
+/* =========================
+   10. FORMULAIRES
+========================= */
+
+.field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin: 15px 0;
+}
+
+.field label {
+    color: var(--muted-light);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: .5px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 13px 15px;
+
+    color: white;
+
+    background: #090b11;
+
+    border: 1px solid #303541;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition: var(--transition);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #626775;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--red-bright);
+
+    background: #10131b;
+
+    box-shadow:
+        0 0 0 3px rgba(229,45,69,.10);
+}
+
+.field select {
+    cursor: pointer;
+}
+
+.field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+
+/* =========================
+   11. GRILLES
+========================= */
+
+.grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(190px, 1fr));
+
+    gap: 15px;
+}
+
+.two {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+}
+
+
+/* =========================
+   12. JOUEURS
+========================= */
+
+.player-input {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px;
+
+    background: #0b0e14;
+
+    border: 1px solid var(--line);
+
+    border-radius: 10px;
+
+    transition: var(--transition);
+}
+
+.player-input:focus-within {
+    border-color: var(--red-light);
+
+    box-shadow: var(--glow);
+}
+
+.player-input span {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    flex-shrink: 0;
+
+    color: var(--red-bright);
+
+    background: rgba(229,45,69,.10);
+
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.player-input input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 8px;
+
+    color: white;
+
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 13px;
+}
+
+
+/* =========================
+   13. RÔLES
+========================= */
+
+.role {
+    margin: 20px 0;
+
+    font-family: 'Barlow Condensed', sans-serif;
+
+    font-size: clamp(38px, 8vw, 65px);
+
+    font-weight: 900;
+
+    letter-spacing: 4px;
+
+    color: var(--red-bright);
+
+    text-shadow:
+        0 0 30px rgba(229,45,69,.2);
+}
+
+.role.guard {
+    color: var(--green);
+
+    text-shadow:
+        0 0 25px rgba(67,189,135,.18);
+}
+
+.role.traitor {
+    color: var(--gold);
+
+    text-shadow:
+        0 0 25px rgba(217,173,87,.2);
+}
+
+
+/* =========================
+   14. ÉCRAN DE RÉVÉLATION
+========================= */
+
+.center {
+    text-align: center;
+}
+
+.secret {
+    margin: 25px 0;
+
+    color: var(--gold-light);
+
+    font-family: 'Barlow Condensed', sans-serif;
+
+    font-size: clamp(42px, 10vw, 75px);
+
+    font-weight: 800;
+
+    letter-spacing: 7px;
+
+    text-shadow:
+        0 0 25px rgba(217,173,87,.25);
+}
+
+.big-number {
+    margin: 15px 0;
+
+    color: var(--gold-light);
+
+    font-family: 'Barlow Condensed', sans-serif;
+
+    font-size: 65px;
+
+    font-weight: 900;
+
+    letter-spacing: 5px;
+}
+
+
+/* =========================
+   15. NOTIFICATIONS
+========================= */
+
+.notice {
+    margin: 18px 0;
+
+    padding: 15px 18px;
+
+    color: #f0dce0;
+
+    background: rgba(167,25,43,.12);
+
+    border-left: 3px solid var(--red-bright);
+
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+.notice.good {
+    color: #c6f4dc;
+
+    background: rgba(67,189,135,.10);
+
+    border-left-color: var(--green);
+}
+
+.toast {
+    min-height: 25px;
+
+    margin: 10px 0;
+
+    color: var(--gold-light);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   16. LISTES ET CARTES
+========================= */
+
+.list {
+    display: grid;
+    gap: 11px;
+}
+
+.item {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    background:
+        linear-gradient(
+            120deg,
+            #151923,
+            #0c0f16
+        );
+
+    border: 1px solid var(--line);
+
+    border-radius: 11px;
+
+    transition: var(--transition);
+}
+
+.item:hover {
+    border-color: rgba(229,45,69,.35);
+
+    transform: translateX(3px);
+}
+
+.item.eliminated {
+    opacity: .4;
+
+    text-decoration: line-through;
+}
+
+.item small {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+.item label {
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    flex: 1;
+
+    cursor: pointer;
+}
+
+.item input {
+    accent-color: var(--red-bright);
+
+    width: 17px;
+    height: 17px;
+}
+
+
+/* =========================
+   17. BADGES ET INFORMATIONS
+========================= */
+
+.pill {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 12px;
+
+    color: var(--muted-light);
+
+    background: rgba(255,255,255,.04);
+
+    border: 1px solid rgba(255,255,255,.12);
+
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.small {
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+.phase {
+    margin-bottom: 12px;
+
+    color: var(--red-bright);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================
+   18. ALIGNEMENT
+========================= */
+
+.row {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+.tabs {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    flex-wrap: wrap;
+}
+
+.separator {
+    height: 1px;
+
+    margin: 23px 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--line),
+        transparent
+    );
+}
+
+
+/* =========================
+   19. COFFRE-FORT
+========================= */
+
+.vault {
+    width: 100%;
+    max-width: 540px;
+
+    margin: 30px auto;
+
+    padding: 25px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(217,173,87,.08),
+            transparent 65%
+        ),
+        #0c0f16;
+
+    border: 1px solid rgba(217,173,87,.20);
+
+    border-radius: 17px;
+
+    box-shadow:
+        0 20px 55px rgba(0,0,0,.4);
+}
+
+.vault h2 {
+    color: var(--gold-light);
+
+    font-family: 'Barlow Condensed', sans-serif;
+
+    font-size: 32px;
+
+    letter-spacing: 3px;
+}
+
+.codeboxes {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin: 25px 0;
+}
+
+.codeboxes input {
+    width: 65px;
+    height: 65px;
+
+    text-align: center;
+
+    color: var(--gold-light);
+
+    background: #080a0e;
+
+    border: 1px solid rgba(217,173,87,.35);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    font-size: 24px;
+    font-weight: 800;
+
+    transition: var(--transition);
+}
+
+.codeboxes input:focus {
+    border-color: var(--gold-light);
+
+    box-shadow:
+        0 0 15px rgba(217,173,87,.15);
+}
+
+.keypad {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 9px;
+
+    width: 100%;
+    max-width: 270px;
+
+    margin: 20px auto;
+}
+
+.keypad button {
+    min-height: 48px;
+
+    color: white;
+
+    background: #191d27;
+
+    border: 1px solid #333a48;
+
+    border-radius: 9px;
+
+    font-size: 17px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.keypad button:hover {
+    color: var(--gold-light);
+
+    background: #292f3c;
+
+    border-color: var(--gold);
+}
+
+
+/* =========================
+   20. TABLEAUX ET CLASSEMENTS
+========================= */
+
+.table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+
+    overflow: hidden;
+}
+
+.table th,
+.table td {
+    padding: 14px 12px;
+
+    text-align: left;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.table th {
+    color: var(--gold);
+
+    background: rgba(217,173,87,.04);
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+.table td {
+    color: var(--muted-light);
+}
+
+.table tr:hover td {
+    background: rgba(255,255,255,.025);
+}
+
+
+/* =========================
+   21. VICTOIRE
+========================= */
+
+.winner {
+    margin: 25px 0;
+
+    color: var(--gold-light);
+
+    text-align: center;
+
+    font-family: 'Barlow Condensed', sans-serif;
+
+    font-size: clamp(45px, 10vw, 85px);
+
+    font-weight: 900;
+
+    letter-spacing: 4px;
+
+    text-shadow:
+        0 0 35px rgba(217,173,87,.25);
+
+    animation: winnerGlow 2.5s infinite alternate;
+}
+
+@keyframes winnerGlow {
+    from {
+        text-shadow:
+            0 0 15px rgba(217,173,87,.15);
+    }
+
+    to {
+        text-shadow:
+            0 0 40px rgba(217,173,87,.4);
+    }
+}
+
+
+/* =========================
+   22. ÉTATS ET VISIBILITÉ
+========================= */
+
+.hidden {
+    display: none !important;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--red-bright);
+    outline-offset: 3px;
+}
+
+
+/* =========================
+   23. BARRE DE DÉFILEMENT
+========================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #08090d;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4a1a25;
+
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--red-light);
+}
+
+
+/* =========================
+   24. ANIMATIONS
+========================= */
+
+@keyframes pulseRed {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(229,45,69,.12);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(229,45,69,.28);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   25. RESPONSIVE TABLETTES
+========================= */
+
+@media (max-width: 850px) {
+
+    header {
+        height: 70px;
+
+        padding: 0 4%;
+    }
+
+    .shell {
+        width: 93%;
+
+        margin-top: 30px;
+    }
+
+    .hero {
+        padding-top: 75px;
+    }
+
+    .panel {
+        padding: 23px;
+    }
+
+}
+
+
+/* =========================
+   26. RESPONSIVE TÉLÉPHONES
+========================= */
+
+@media (max-width: 600px) {
+
+    header {
+        height: 65px;
+
+        padding: 0 17px;
+    }
+
+    .brand {
+        font-size: 21px;
+
+        letter-spacing: 2px;
+    }
+
+    .sigil {
+        font-size: 20px;
+    }
+
+    .ghost {
+        padding: 9px 11px;
+
+        font-size: 11px;
+    }
+
+    .shell {
+        width: 92%;
+
+        margin: 25px auto 40px;
+    }
+
+    .hero {
+        padding: 65px 5px 45px;
+    }
+
+    .hero h1 {
+        font-size: clamp(55px, 15vw, 85px);
+
+        letter-spacing: 2px;
+    }
+
+    .hero p {
+        font-size: 11px;
+
+        letter-spacing: 2px;
+    }
+
+    .actions {
+        flex-direction: column;
+
+        width: 100%;
+    }
+
+    .actions .btn,
+    .actions .ghost {
+        width: 100%;
+    }
+
+    .panel {
+        padding: 19px;
+
+        border-radius: 13px;
+    }
+
+    .panel h2 {
+        font-size: 29px;
+    }
+
+    .two {
+        grid-template-columns: 1fr;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .role {
+        font-size: 42px;
+    }
+
+    .secret {
+        font-size: 43px;
+
+        letter-spacing: 4px;
+    }
+
+    .big-number {
+        font-size: 52px;
+    }
+
+    .codeboxes input {
+        width: 52px;
+        height: 55px;
+
+        font-size: 20px;
+    }
+
+    .table {
+        font-size: 11px;
+    }
+
+    .table th,
+    .table td {
+        padding: 10px 6px;
+    }
+
+    .item {
+        padding: 12px;
+    }
+
+    .winner {
+        font-size: 48px;
+    }
+
+    footer {
+        font-size: 9px;
+
+        letter-spacing: 2px;
+    }
+
+}
+
+
+/* =========================
+   27. PETITS ÉCRANS
+========================= */
+
+@media (max-width: 360px) {
+
+    .brand {
+        font-size: 18px;
+
+        gap: 7px;
+    }
+
+    .ghost {
+        padding: 8px;
+    }
+
+    .codeboxes {
+        gap: 5px;
+    }
+
+    .codeboxes input {
+        width: 43px;
+        height: 49px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+}
