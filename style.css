@@ -1,0 +1,1318 @@
+
+/* =====================================================
+   TRUST NO ONE — DESIGN PREMIUM RESPONSIVE
+   Compatible téléphone, tablette et ordinateur
+===================================================== */
+
+/* ================= VARIABLES ================= */
+
+:root {
+    --bg: #080a10;
+    --bg-light: #10131d;
+
+    --panel: #151925;
+    --panel-light: #1c2230;
+
+    --line: #2b3344;
+
+    --red: #c52d3d;
+    --red-light: #ff4055;
+    --red-dark: #741b2a;
+
+    --gold: #e2b75a;
+    --green: #55c58a;
+    --blue: #5b9dff;
+
+    --text: #f4f5f8;
+    --muted: #969eae;
+
+    --radius: 16px;
+
+    --shadow:
+        0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+/* ================= RESET ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% -15%,
+            rgba(139, 30, 49, 0.25),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(35, 57, 94, 0.12),
+            transparent 35%
+        ),
+        var(--bg);
+
+    color: var(--text);
+
+    font-family:
+        Inter,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    line-height: 1.6;
+}
+
+/* ================= EFFET DE FOND ================= */
+
+.noise {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: 0.035;
+
+    z-index: 10;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ================= HEADER ================= */
+
+header {
+    min-height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 12px max(5vw, 20px);
+
+    background: rgba(8, 10, 16, 0.88);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+
+    position: sticky;
+    top: 0;
+
+    z-index: 20;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+
+    font-size: 23px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    white-space: nowrap;
+}
+
+.brand b {
+    color: var(--red-light);
+}
+
+.sigil {
+    color: var(--red-light);
+
+    margin-right: 10px;
+
+    font-size: 25px;
+
+    text-shadow:
+        0 0 15px rgba(255, 64, 85, 0.5);
+}
+
+/* ================= CONTENU PRINCIPAL ================= */
+
+.shell {
+    width: min(960px, 92%);
+
+    min-height: 65vh;
+
+    margin: 45px auto 65px;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    padding: 25px 15px;
+
+    text-align: center;
+
+    color: #737b8c;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+footer span {
+    color: var(--red-light);
+}
+
+/* ================= BOUTONS ================= */
+
+button {
+    font-family: inherit;
+}
+
+.btn,
+.ghost {
+    min-height: 45px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 12px 20px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.2s ease,
+        box-shadow 0.25s ease;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn {
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #d53246,
+            #a71e32
+        );
+
+    border: 1px solid #e34355;
+
+    box-shadow:
+        0 7px 20px rgba(197, 45, 61, 0.2);
+}
+
+.btn:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #f04459,
+            #c52d3d
+        );
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(197, 45, 61, 0.3);
+}
+
+.btn:active,
+.ghost:active {
+    transform: scale(0.97);
+}
+
+.btn.secondary {
+    color: var(--text);
+
+    background: #252c3b;
+
+    border: 1px solid #3a455a;
+
+    box-shadow: none;
+}
+
+.btn.secondary:hover {
+    background: #30394b;
+}
+
+.btn.danger {
+    background: #651b29;
+
+    border-color: #a52b40;
+}
+
+.btn:disabled,
+.ghost:disabled {
+    opacity: 0.35;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+    box-shadow: none;
+}
+
+.ghost {
+    color: var(--text);
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid var(--line);
+}
+
+.ghost:hover {
+    background: rgba(255, 255, 255, 0.09);
+
+    border-color: #505c72;
+}
+
+/* ================= PAGE D'ACCUEIL ================= */
+
+.hero {
+    text-align: center;
+
+    padding: 90px 15px 65px;
+}
+
+.eyebrow {
+    color: var(--red-light);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 5px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 11vw, 110px);
+
+    font-weight: 900;
+
+    line-height: 0.95;
+
+    letter-spacing: 5px;
+
+    margin: 20px 0;
+
+    text-shadow:
+        0 10px 40px rgba(226, 43, 59, 0.2);
+}
+
+.hero h1 span {
+    color: var(--red-light);
+}
+
+.hero p {
+    max-width: 550px;
+
+    margin: 20px auto;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    letter-spacing: 1px;
+}
+
+.actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 13px;
+
+    margin-top: 35px;
+}
+
+/* ================= PANNEAUX ================= */
+
+.panel {
+    position: relative;
+
+    overflow: hidden;
+
+    margin: 20px 0;
+
+    padding: clamp(20px, 4vw, 35px);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(27, 32, 46, 0.98),
+            rgba(16, 19, 29, 0.98)
+        );
+
+    border: 1px solid var(--line);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.panel::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 65px;
+    height: 2px;
+
+    background: var(--red-light);
+}
+
+.panel h2,
+.panel h3 {
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 15px;
+}
+
+.panel h2 {
+    font-size: clamp(23px, 5vw, 32px);
+}
+
+.panel h3 {
+    font-size: 20px;
+}
+
+/* ================= TEXTES ================= */
+
+.muted {
+    color: var(--muted);
+}
+
+.small {
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+.center {
+    text-align: center;
+}
+
+/* ================= CHAMPS DE FORMULAIRE ================= */
+
+.field {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin: 15px 0;
+}
+
+.field label {
+    color: #c9ced9;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 13px 15px;
+
+    background: #0b0e16;
+
+    color: white;
+
+    border: 1px solid #343d50;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+
+    font-size: 16px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #70798a;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--red-light);
+
+    box-shadow:
+        0 0 0 3px rgba(255, 64, 85, 0.12);
+}
+
+.field textarea {
+    min-height: 110px;
+
+    resize: vertical;
+}
+
+.field select {
+    cursor: pointer;
+}
+
+/* ================= GRILLES ================= */
+
+.grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(190px, 1fr));
+
+    gap: 14px;
+}
+
+.two {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+}
+
+/* ================= INPUTS JOUEURS ================= */
+
+.player-input {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+}
+
+.player-input span {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 28px;
+    height: 28px;
+
+    color: var(--red-light);
+
+    background: rgba(255, 64, 85, 0.1);
+
+    border-radius: 50%;
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+/* ================= RÔLES SECRETS ================= */
+
+.secret {
+    margin: 25px 0;
+
+    color: var(--gold);
+
+    font-size: clamp(38px, 9vw, 68px);
+
+    font-weight: 900;
+
+    letter-spacing: 5px;
+
+    text-shadow:
+        0 0 25px rgba(226, 183, 90, 0.2);
+}
+
+.role {
+    margin: 15px 0;
+
+    color: var(--red-light);
+
+    font-size: clamp(32px, 7vw, 48px);
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+.role.guard {
+    color: var(--green);
+}
+
+.role.traitor {
+    color: var(--gold);
+}
+
+/* ================= NOTIFICATIONS ================= */
+
+.notice {
+    margin: 18px 0;
+
+    padding: 15px 17px;
+
+    color: #e1e4ec;
+
+    background: rgba(197, 45, 61, 0.1);
+
+    border-left: 4px solid var(--red-light);
+
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+.notice.good {
+    background: rgba(85, 197, 138, 0.09);
+
+    border-color: var(--green);
+}
+
+/* ================= LIGNES ET ÉLÉMENTS ================= */
+
+.row {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.pill {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 12px;
+
+    color: #cbd1dd;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid #414b5f;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+/* ================= LISTES ================= */
+
+.list {
+    display: grid;
+
+    gap: 10px;
+}
+
+.item {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 14px;
+
+    background: #101520;
+
+    border: 1px solid #2b3447;
+
+    border-radius: 11px;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.item:hover {
+    background: #171e2c;
+
+    border-color: #45536b;
+}
+
+.item.eliminated {
+    opacity: 0.4;
+
+    text-decoration: line-through;
+}
+
+.item small {
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+.item label {
+    display: flex;
+
+    align-items: center;
+
+    flex: 1;
+
+    gap: 10px;
+
+    cursor: pointer;
+}
+
+.item input {
+    width: 18px;
+    height: 18px;
+
+    accent-color: var(--red-light);
+
+    cursor: pointer;
+}
+
+/* ================= NUMÉROS ================= */
+
+.big-number {
+    color: var(--gold);
+
+    font-size: 55px;
+
+    font-weight: 900;
+
+    text-shadow:
+        0 0 20px rgba(226, 183, 90, 0.2);
+}
+
+/* ================= COFFRE ================= */
+
+.vault {
+    width: 100%;
+
+    max-width: 520px;
+
+    margin: 0 auto;
+
+    padding: 20px;
+
+    text-align: center;
+}
+
+.codeboxes {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin: 25px 0;
+}
+
+.codeboxes input {
+    width: 58px;
+    height: 65px;
+
+    padding: 5px;
+
+    color: var(--gold);
+
+    background: #080b12;
+
+    border: 1px solid #4a5263;
+
+    border-radius: 10px;
+
+    font-size: 25px;
+
+    font-weight: 900;
+
+    text-align: center;
+
+    outline: none;
+}
+
+.codeboxes input:focus {
+    border-color: var(--gold);
+
+    box-shadow:
+        0 0 0 3px rgba(226, 183, 90, 0.12);
+}
+
+/* ================= CLAVIER NUMÉRIQUE ================= */
+
+.keypad {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 10px;
+
+    width: 100%;
+
+    max-width: 280px;
+
+    margin: 20px auto;
+}
+
+.keypad button {
+    min-height: 55px;
+
+    color: white;
+
+    background: #1b2230;
+
+    border: 1px solid #384359;
+
+    border-radius: 11px;
+
+    font-size: 19px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.keypad button:hover {
+    background: #303c52;
+
+    border-color: var(--red-light);
+}
+
+.keypad button:active {
+    transform: scale(0.95);
+}
+
+/* ================= ONGLETS ================= */
+
+.tabs {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin-bottom: 15px;
+}
+
+/* ================= TABLEAUX ================= */
+
+.table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+}
+
+.table th,
+.table td {
+    padding: 13px 12px;
+
+    text-align: left;
+
+    border-bottom: 1px solid #2b3445;
+}
+
+.table th {
+    color: var(--muted);
+
+    font-weight: 800;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.table td {
+    color: #e2e5ed;
+}
+
+/* ================= VAINQUEUR ================= */
+
+.winner {
+    color: var(--gold);
+
+    font-size: clamp(42px, 9vw, 78px);
+
+    font-weight: 900;
+
+    line-height: 1.1;
+
+    text-align: center;
+
+    text-shadow:
+        0 0 35px rgba(226, 183, 90, 0.2);
+}
+
+/* ================= SÉPARATEUR ================= */
+
+.separator {
+    width: 100%;
+
+    height: 1px;
+
+    margin: 22px 0;
+
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            #3b4559,
+            transparent
+        );
+}
+
+/* ================= MESSAGE TOAST ================= */
+
+.toast {
+    min-height: 25px;
+
+    margin: 10px 0;
+
+    color: var(--gold);
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+/* ================= PHASE DE JEU ================= */
+
+.phase {
+    margin-bottom: 12px;
+
+    color: var(--red-light);
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+/* ================= ÉLÉMENTS CACHÉS ================= */
+
+.hidden {
+    display: none !important;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel,
+.hero {
+    animation: apparition 0.45s ease both;
+}
+
+/* ================= TABLETTES ================= */
+
+@media (max-width: 768px) {
+
+    header {
+        min-height: 65px;
+
+        padding: 10px 4%;
+    }
+
+    .brand {
+        font-size: 19px;
+
+        letter-spacing: 2px;
+    }
+
+    .shell {
+        width: 94%;
+
+        margin-top: 30px;
+    }
+
+    .hero {
+        padding: 65px 10px 45px;
+    }
+
+    .hero h1 {
+        letter-spacing: 3px;
+    }
+
+    .panel {
+        padding: 23px 20px;
+    }
+
+    .two {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        gap: 10px;
+    }
+
+    .actions .btn,
+    .actions .ghost {
+        min-width: 145px;
+    }
+}
+
+/* ================= TÉLÉPHONES ================= */
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    header {
+        min-height: 62px;
+
+        padding: 9px 13px;
+
+        gap: 8px;
+    }
+
+    .brand {
+        font-size: 16px;
+
+        letter-spacing: 1.5px;
+    }
+
+    .sigil {
+        margin-right: 6px;
+
+        font-size: 19px;
+    }
+
+    header .ghost {
+        min-height: 37px;
+
+        padding: 8px 10px;
+
+        font-size: 10px;
+    }
+
+    .shell {
+        width: 94%;
+
+        margin: 22px auto 40px;
+    }
+
+    .hero {
+        padding: 55px 5px 35px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+
+        letter-spacing: 3px;
+    }
+
+    .hero h1 {
+        font-size: clamp(46px, 14vw, 72px);
+
+        letter-spacing: 2px;
+
+        margin: 15px 0;
+    }
+
+    .hero p {
+        font-size: 12px;
+
+        letter-spacing: 0.5px;
+
+        line-height: 1.7;
+    }
+
+    .actions {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 11px;
+
+        margin-top: 25px;
+    }
+
+    .actions .btn,
+    .actions .ghost {
+        width: 100%;
+
+        min-height: 49px;
+    }
+
+    .panel {
+        margin: 14px 0;
+
+        padding: 19px 15px;
+
+        border-radius: 13px;
+    }
+
+    .panel h2 {
+        font-size: 25px;
+    }
+
+    .panel h3 {
+        font-size: 18px;
+    }
+
+    .field {
+        margin: 12px 0;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+        min-height: 49px;
+
+        padding: 12px;
+
+        font-size: 16px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+    }
+
+    .two {
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+    }
+
+    .player-input {
+        gap: 8px;
+    }
+
+    .player-input span {
+        width: 25px;
+        height: 25px;
+    }
+
+    .secret {
+        font-size: 40px;
+
+        letter-spacing: 3px;
+    }
+
+    .role {
+        font-size: 33px;
+
+        letter-spacing: 2px;
+
+        overflow-wrap: anywhere;
+    }
+
+    .notice {
+        padding: 12px;
+
+        font-size: 12px;
+    }
+
+    .row {
+        align-items: stretch;
+
+        gap: 10px;
+    }
+
+    .row > .btn,
+    .row > .ghost {
+        flex: 1;
+    }
+
+    .item {
+        padding: 11px;
+
+        gap: 8px;
+    }
+
+    .big-number {
+        font-size: 45px;
+    }
+
+    .vault {
+        padding: 8px 0;
+    }
+
+    .codeboxes {
+        gap: 6px;
+    }
+
+    .codeboxes input {
+        width: 43px;
+        height: 55px;
+
+        font-size: 21px;
+    }
+
+    .keypad {
+        max-width: 245px;
+
+        gap: 8px;
+    }
+
+    .keypad button {
+        min-height: 52px;
+    }
+
+    .tabs {
+        gap: 7px;
+    }
+
+    .tabs .btn,
+    .tabs .ghost {
+        flex: 1;
+
+        padding: 10px;
+    }
+
+    .table {
+        font-size: 11px;
+    }
+
+    .table th,
+    .table td {
+        padding: 9px 6px;
+    }
+
+    .winner {
+        font-size: 45px;
+    }
+
+    footer {
+        padding: 20px 10px;
+
+        font-size: 9px;
+
+        letter-spacing: 1.5px;
+    }
+}
+
+/* ================= PETITS TÉLÉPHONES ================= */
+
+@media (max-width: 380px) {
+
+    .brand {
+        font-size: 14px;
+
+        letter-spacing: 1px;
+    }
+
+    header .ghost {
+        padding: 7px;
+
+        font-size: 9px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .panel {
+        padding: 16px 12px;
+    }
+
+    .codeboxes input {
+        width: 37px;
+        height: 49px;
+
+        font-size: 18px;
+    }
+
+    .secret {
+        font-size: 34px;
+    }
+
+    .role {
+        font-size: 28px;
+    }
+}
+
+/* ================= ACCESSIBILITÉ ================= */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--gold);
+
+    outline-offset: 3px;
+}
+
+/* Réduction des animations si demandée par l'appareil */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}
